@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generator_version": "0.45.154",
+  "generator_version": "0.45.159",
   "files": {
     "brief/interview.md": "ef191d050764a33b8d18fe53e654dac48fa0d4000fb461e9df2508727f4df438",
     "brief/migration.md": "18e28e983a8d7f2d18ffdcb437ef2c49edadded22e4b8901fb43c7269e53a365",
@@ -27,7 +27,7 @@
     "scripts/typeroll/shoot_hosted.cjs": "1310fc8c0da77d7d83eae5f2d5511a764d7884a4bdff6e4df2e9ce73f73d84c7",
     "scripts/typeroll/shootframe.cjs": "0c28c86e6fb8984d601dc47448b4daa5ecc98208f6d01c20f756bdb822e17745",
     "scripts/typeroll/sweep_blocks.example.py": "07dea20fdfe431014f26eefda494eccfec39eb071c0fd3af1b73bc13f6ca4618",
-    "scripts/typeroll/trlib.py": "b3e3baf78acf5ee8a437d3597032c8729a7a54d3d39749432ac5984c319e47d8",
+    "scripts/typeroll/trlib.py": "bf14bf8e93dfdbd7e134fb45882bfe224eb683700079c8182a4468d3b379665e",
     "workflows/design.md": "cb57786ec97d529658dd3a1f09f8b94525b42b13275ed0d2db6349adf99becf5",
     "workflows/interview.md": "95977750b1dae6acee15a2622c2cf898a24d4691d4d8899772a859f143feff62",
     "workflows/migration.md": "da4419f98d9871dfb190dc59a59e2184c81fe3a34cc73bdf9d40caf14a90e5c9",
