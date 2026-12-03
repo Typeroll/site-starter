@@ -1,6 +1,6 @@
 {
   "package": "@typeroll/mcp-server",
-  "version": "0.45.161",
-  "source_commit": "263b673ae35098267dcb4b6d93668cbc47b635be",
-  "integrity": "sha512-SrnUN5RIJgwtWU1pYcI4mU5Nl0Z4x5bhc7aPxeDQ7JW/T5D1MRIBW4b8ltc2xtSikoUSdPGLKkIooxuexeW8ZA=="
+  "version": "0.45.166",
+  "source_commit": "e5c70730097fefb31b72b5a0021e54d0abf72113",
+  "integrity": "sha512-dV9kTYYiLOdhKx4dWY/gI0GW3/frImoFLOW/EeSkJ5h2yPBkxcXUDU+WbZ85A9Fxk2PrkGsLc6Lz0EceI9heUA=="
 }
