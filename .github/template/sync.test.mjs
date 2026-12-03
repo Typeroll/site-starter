@@ -32,6 +32,15 @@ test('committed workspace matches its source hashes; modified or unsafe files fa
   const tool = '# read-only synthetic helper\n';
   const extendedLock = {...lock, files:{...lock.files,[toolName]:createHash('sha256').update(tool).digest('hex')}};
   validateGenerated({...files,[toolName]:tool,'typeroll.lock.json':JSON.stringify(extendedLock)},lock.generator_version);
+  const skill = { '.claude/skills/typeroll-migrate/SKILL.md': '# Skill\n', '.agents/skills/typeroll-migrate/SKILL.md': '# Skill\n', 'CLAUDE.md': '@AGENTS.md\n' };
+  const locked = extra => JSON.stringify({ ...lock, files: { ...lock.files, ...Object.fromEntries(Object.entries(extra).map(([name, text]) => [name, createHash('sha256').update(text).digest('hex')])) } });
+  validateGenerated({ ...files, ...skill, 'typeroll.lock.json': locked(skill) }, lock.generator_version);
+  const different = { ...skill, '.agents/skills/typeroll-migrate/SKILL.md': '# Other\n' };
+  assert.throws(() => validateGenerated({ ...files, ...different, 'typeroll.lock.json': locked(different) }, lock.generator_version), /differs between agents/);
+  for (const name of ['.claude/settings.json','.claude/hooks/run.sh','.claude/skills/a/run.py','.claude/skills/a/b/SKILL.md','.agents/config.toml','.mcp.json']) {
+    const extra = { [name]: 'bad' };
+    assert.throws(() => validateGenerated({ ...files, ...extra, 'typeroll.lock.json': locked(extra) }, lock.generator_version), /Unexpected generated path/);
+  }
   for (const name of ['scripts/typeroll/../../secret.py','scripts/typeroll/.env','scripts/typeroll/install.sh','scripts/typeroll/node_modules/bad.cjs','pages/customer-notes.md','pages/archived/private.md']) {
     assert.throws(()=>validateGenerated({...files,[name]:'bad'},lock.generator_version));
   }

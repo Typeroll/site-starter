@@ -41,3 +41,8 @@ workspace-templates with the same hash checks as Markdown. They are never run
 by synchronization. No shell installers, credentials, node_modules or arbitrary
 nested paths are accepted. Merge this validator support before synchronizing
 that MCP release; do not copy unreleased scripts into a released-version lock.
+
+Migration skills are accepted as `.claude/skills/<name>/SKILL.md` and
+`.agents/skills/<name>/SKILL.md`, always both and always with the same text, next
+to a `CLAUDE.md` that points to `AGENTS.md`. Settings, hooks and other files in
+those folders are refused. Merge this before the MCP release that generates them.

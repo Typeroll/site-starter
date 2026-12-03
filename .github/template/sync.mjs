@@ -28,8 +28,13 @@ export function assertVersion(version, current) {
 }
 
 export function validateGenerated(files, version) {
-  const allowed = /^(AGENTS\.md|README\.md|decisions\.md|typeroll\.(json|lock\.json)|pages\/README\.md|\.gitignore|(brief|workflows|sources|scripts|qa)\/([a-z0-9-]+|README)\.md|scripts\/typeroll\/[a-z0-9_-]+(?:\.example)?\.(?:py|cjs))$/;
+  const allowed = /^(AGENTS\.md|CLAUDE\.md|README\.md|\.(?:claude|agents)\/skills\/[a-z0-9-]+\/SKILL\.md|decisions\.md|typeroll\.(json|lock\.json)|pages\/README\.md|\.gitignore|(brief|workflows|sources|scripts|qa)\/([a-z0-9-]+|README)\.md|scripts\/typeroll\/[a-z0-9_-]+(?:\.example)?\.(?:py|cjs))$/;
   for (const name of Object.keys(files)) if (!allowed.test(name)) throw Error(`Unexpected generated path: ${name}`);
+  // Claude Code and Codex must get the same instructions.
+  for (const [name, content] of Object.entries(files)) {
+    const twin = name.startsWith('.claude/') ? name.replace('.claude/', '.agents/') : name.startsWith('.agents/') ? name.replace('.agents/', '.claude/') : name;
+    if (files[twin] !== content) throw Error(`Skill differs between agents: ${name}`);
+  }
   const lock = JSON.parse(files['typeroll.lock.json']);
   if (lock.schema_version !== 1 || lock.generator_version !== version) throw Error('Generator version/lock mismatch');
   for (const name of ['workflows/interview.md', 'workflows/new-site.md', 'workflows/migration.md', 'brief/interview.md', 'brief/rules.md', 'brief/seo.md', 'AGENTS.md', 'README.md']) {
