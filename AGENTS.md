@@ -71,17 +71,20 @@ Public documentation: https://typeroll.com/docs/llms.txt
 
 ## Migrations
 
-Read tr-migration-evidence, then the source-specific recipe (tr-migrate-wp,
-tr-import-url, tr-migrate-astro or tr-migrate-multisite). Record text_intent and design_intent separately as preserve or renew
+Use the skill typeroll-migrate: six steps with saved results, where the owner
+approves the content model before anything is imported and the prototype before
+everything is. Decide the content type and template of every page before you
+create any. typeroll-migrate-sources covers APIs and exports. They are in
+.claude/skills and .agents/skills with the same text. Read tr-migration-evidence
+first; tr-migrate-wp, tr-import-url, tr-migrate-astro and tr-migrate-multisite hold the platform's rules per source.
+Record text_intent and design_intent separately as preserve or renew
 in brief/migration.md; design includes images. Ask if either is unclear. Standard blocks first, reviewed
 custom types next, documented HTML exceptions last. Preserve or meaningfully
 redirect every old public URL. Import completion is not block reconstruction
 or launch acceptance. A migration is finished only when no media or Page has
 failed, or each failure is reviewed and accepted. Compare text and design/images separately: preserved dimensions to the source,
-renewed dimensions to their approved brief. New design never permits rewriting preserved text. Start with workflows/migration.md for the kickoff
-prompt. The agent rebuilds imported HTML using ordinary block tools; the owner
-does not need to manually convert each Page. No automatic converter is available.
-Discover tools and recipes on demand. Read scripts/README.md for version-bound
+renewed dimensions to their approved brief. New design never permits rewriting preserved text.
+workflows/migration.md has the kickoff prompt. Read scripts/README.md for version-bound
 pre-deploy and hosted QA tools. Follow workflows/design.md for layout defaults.
 
 ## Project rules and search strategy
