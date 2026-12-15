@@ -41,6 +41,31 @@ repository. Do not edit exported build source to change your website. GitHub
 repository creation does not create a Typeroll account, Site, hosting connection
 or deployment. Self-hosted Typeroll uses its own portal's MCP endpoint.
 
+## One site, several sites, or a site that moves on
+
+- **Your own site:** use this template, as above. One repository is one site.
+- **Several sites in one organization**, for example sites you build for others:
+  keep one workspace folder per site in one repository, each made with
+  `npx @typeroll/mcp-server@latest init sites/SITE-SLUG` and with its own
+  `typeroll.json`. Work on one site at a time, and update each folder with
+  `init sites/SITE-SLUG --update`. Never let one site's brief, sources or
+  credentials reach another's folder.
+- **A site whose owner takes over the work:** give them a repository of their
+  own with only that site's folder and its history:
+
+  ```sh
+  git subtree split --prefix=sites/SITE-SLUG -b SITE-SLUG-only
+  git init ../SITE-SLUG && cd ../SITE-SLUG
+  git pull ../YOUR-REPO SITE-SLUG-only
+  npx @typeroll/mcp-server@latest init . --update
+  ```
+
+  Read the new history before you push it: it must hold nothing about other
+  sites, and ignored folders such as `sources/private/` are not copied. Push it
+  to a new private repository the owner controls, and give them the Typeroll
+  Site through the portal's site transfer. Remove the folder from your
+  repository only after they confirm that they have both.
+
 ## Keep your project current
 
 ```sh
